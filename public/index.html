@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat Mistral</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="chat">
+      <header>
+        <h1>Chat Mistral</h1>
+        <p class="model">modèle : <code>mistral-small-latest</code></p>
+      </header>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="form" class="composer">
+        <input id="input" type="text" placeholder="Écrivez votre message…" autocomplete="off" required />
+        <button type="submit" id="send">Envoyer</button>
+      </form>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

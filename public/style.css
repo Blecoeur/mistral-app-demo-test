@@ -1,0 +1,99 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #0f1115;
+  color: #e8eaf0;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.chat {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  gap: 1rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.model {
+  margin: 0.25rem 0 0;
+  color: #9aa3b2;
+  font-size: 0.85rem;
+}
+
+.messages {
+  flex: 1;
+  min-height: 300px;
+  max-height: 65vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.5rem;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: #3b5bdb;
+  color: #fff;
+}
+
+.bubble.assistant {
+  align-self: flex-start;
+  background: #1d222b;
+  border: 1px solid #2a3140;
+}
+
+.bubble.error {
+  border-color: #b03a48;
+  color: #ff8fa0;
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.composer input {
+  flex: 1;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #2a3140;
+  background: #171b23;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.composer button {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: #3b5bdb;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.composer button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
