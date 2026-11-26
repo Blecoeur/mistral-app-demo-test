@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "kind": "app",
+  "name": "mistral-app-demo-test",
+  "modules": [
+    {
+      "type": "app",
+      "name": "web",
+      "path": ".",
+      "routes": [
+        {
+          "path": "/"
+        }
+      ],
+      "port": 3000,
+      "serve": "server",
+      "runtime": "node",
+      "build": {
+        "context": ".",
+        "dockerfile": "deploy/docker/Dockerfile",
+        "target": "runtime"
+      },
+      "dev": {
+        "startCommand": "npm run dev"
+      },
+      "deploy": {
+        "startCommand": "node --import tsx src/server.ts"
+      }
+    }
+  ]
+}

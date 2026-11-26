@@ -32,3 +32,14 @@ npm run typecheck
 - `src/server.ts` : serveur Express — sert `public/` et expose `POST /api/chat` (appelle `client.chat.complete` avec `mistral-small-latest`)
 - `public/` : interface de chat statique (HTML/CSS/JS vanilla, aucun build)
 - `.env.example` : modèle de configuration locale
+- `mistral.json` + `deploy/docker/Dockerfile` : packaging pour le déploiement Mistral Apps
+
+## Déploiement sur Mistral Apps (`mistral deploy`)
+
+Prérequis : le [CLI Mistral](https://docs.mistral.ai/studio/mistral-cli) signé (`mistral login`), le dépôt poussé sur `origin`, l'app GitHub `mistralai` installée sur ce dépôt, et `MISTRAL_API_KEY` renseignée dans l'onglet **Secrets** de l'app dans Studio (jamais dans le dépôt).
+
+```bash
+mistral deploy --organization "<organisation>" --workspace "<workspace>" --json
+```
+
+Le déploiement build le commit poussé (Dockerfile du module `web`) et publie l'app en environnement `production`.

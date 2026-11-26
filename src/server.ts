@@ -54,6 +54,6 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, process.env.HOST ?? "0.0.0.0", () => {
   console.log(`Chat Mistral (${MODEL}) disponible sur http://localhost:${PORT}`);
 });
